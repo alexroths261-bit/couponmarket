@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  password      String
+  name          String?
+  phone         String?
+  avatar        String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  coupons       Coupon[]      @relation("SellerCoupons")
+  purchases     Transaction[] @relation("BuyerTransactions")
+  sales         Transaction[] @relation("SellerTransactions")
+}
+
+model Coupon {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  description   String
+  category      String        // food, electronics, groceries, fashion, travel, other
+  app           String        // Paytm, GooglePay, Amazon, PhonePe, Other
+  discountType  String        // percentage, flat, free_shipping, cashback
+  discountValue String?       // e.g., "10%", "100 rupees", "Free"
+  expiryDate    DateTime?
+  price         Float         // Selling price
+  originalPrice Float?        // Original discount value
+  image         String?       // Base64 encoded image/QR code
+  sellerId      String
+  seller        User          @relation("SellerCoupons", fields: [sellerId], references: [id])
+  status        String        @default("active") // active, sold, expired
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id            String    @id @default(cuid())
+  couponId      String
+  coupon        Coupon    @relation(fields: [couponId], references: [id])
+  buyerId       String
+  buyer         User      @relation("BuyerTransactions", fields: [buyerId], references: [id])
+  sellerId      String
+  seller        User      @relation("SellerTransactions", fields: [sellerId], references: [id])
+  amount        Float
+  paymentMethod String    // Razorpay, QR, UPI
+  paymentId     String?   // Razorpay payment ID
+  orderId      String?   // Razorpay order ID
+  status        String    @default("pending") // pending, paid, redeemed, cancelled
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
