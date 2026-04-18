@@ -1,141 +1,162 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# CouponMarket 🎟️
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A demo marketplace for buying and selling discount coupons from Paytm, Google Pay, Amazon, PhonePe, and more.
 
-## ✨ Technology Stack
+![CouponMarket](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=flat-square&logo=prisma)
 
-This scaffold provides a robust foundation built with:
+## ✨ Features
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
-
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
-
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
-
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
-
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+- **User Authentication** - Login/Signup with email & password
+- **Coupon Listing** - Post coupons with code, description, category, price, expiry, and image
+- **Marketplace** - Browse and filter coupons by app, category, or search
+- **Razorpay Integration** - Payment gateway with QR code support
+- **Transaction Tracking** - Complete ledger of all purchases and sales
+- **Redemption Guide** - Step-by-step instructions for using coupons
+- **Responsive Design** - Works on mobile and desktop
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+- Node.js 18+ or Bun
+- npm, yarn, or bun
+
+### Installation
+
 ```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/couponmarket.git
+cd couponmarket
+
 # Install dependencies
+npm install
+# or
 bun install
 
+# Copy environment variables
+cp .env.example .env
+
+# Setup database
+npm run db:push
+npm run db:seed  # Optional: Load demo data
+
 # Start development server
-bun run dev
-
-# Build for production
-bun run build
-
-# Start production server
-bun start
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 🤖 Powered by Z.ai
+## 📱 Demo Accounts
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+| Email | Password | Description |
+|-------|----------|-------------|
+| `seller@demo.com` | `demo123` | Has 6 posted coupons |
+| `buyer@demo.com` | `demo123` | For testing purchases |
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+## 🎫 Sample Coupons
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+6 demo coupons are pre-loaded:
 
-## 📁 Project Structure
+| Code | App | Discount | Price |
+|------|-----|----------|-------|
+| PAYTM100 | Paytm | ₹100 grocery cashback | ₹10 |
+| GPAY50 | Google Pay | ₹50 bill payment off | ₹5 |
+| AMZT20 | Amazon | 20% electronics off | ₹50 |
+| FOOD200 | Paytm | ₹200 food delivery off | ₹20 |
+| TRAVEL15 | PhonePe | 15% flight booking off | ₹75 |
+| FASHION500 | Amazon | ₹500 fashion discount | ₹30 |
+
+## ⚙️ Configuration
+
+### Environment Variables
+
+Create a `.env` file with:
+
+```env
+# Database (SQLite for local, Postgres for production)
+DATABASE_URL="file:./db/custom.db"
+
+# Razorpay (Get from https://razorpay.com)
+RAZORPAY_KEY_ID="rzp_test_xxxxx"
+RAZORPAY_KEY_SECRET="your_secret_key"
+
+# Session Secret (generate a random 32+ char string)
+SESSION_SECRET="your-super-secret-key-change-in-production"
+```
+
+### Razorpay Setup
+
+1. Create account at [Razorpay](https://razorpay.com)
+2. Get your API keys from Dashboard → Settings → API Keys
+3. Add keys to `.env` file
+
+**Demo Mode**: The app works without real Razorpay keys - it will simulate payments.
+
+## 🏗️ Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── app/
+│   ├── page.tsx           # Main SPA frontend
+│   ├── layout.tsx         # Root layout
+│   └── api/               # API routes
+│       ├── auth/          # Login, Signup, Logout, Me
+│       ├── coupons/       # CRUD operations
+│       ├── transactions/  # Transaction management
+│       └── payment/       # Razorpay integration
+├── lib/
+│   ├── db.ts              # Prisma client
+│   ├── session.ts         # JWT session handling
+│   ├── auth.ts            # Password hashing
+│   └── razorpay.ts        # Razorpay API wrapper
+├── components/ui/         # shadcn/ui components
+└── hooks/                 # React hooks
+
+prisma/
+├── schema.prisma          # Database schema
+└── seed.ts                # Demo data seeder
 ```
 
-## 🎨 Available Features & Components
+## 🚢 Deployment
 
-This scaffold includes a comprehensive set of modern web development tools:
+### Vercel (Recommended)
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+1. Push code to GitHub
+2. Import project on [Vercel](https://vercel.com)
+3. Add environment variables
+4. Deploy!
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+### Database for Production
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+For Vercel deployment, use a cloud database:
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+- **Vercel Postgres** - Easiest, built into Vercel
+- **Neon** - Serverless Postgres (free tier)
+- **PlanetScale** - Serverless MySQL
+- **Supabase** - Postgres with auth & storage
 
-## 🤝 Get Started with Z.ai
+## 🛠️ Tech Stack
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS 4
+- **UI Components**: shadcn/ui, Lucide Icons
+- **Backend**: Next.js API Routes
+- **Database**: Prisma ORM (SQLite/Postgres)
+- **Authentication**: JWT with iron-session
+- **Payments**: Razorpay
+
+## 📝 License
+
+MIT License - feel free to use for your projects!
+
+## 🤝 Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+Built with ❤️ using Next.js and shadcn/ui
